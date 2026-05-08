@@ -1,0 +1,395 @@
+[
+  {
+    "id": "grok-bankrbot-morse",
+    "date": "2026-05-04",
+    "name": "Grok x Bankrbot Morse code attack",
+    "agent": "xAI Grok + Bankrbot",
+    "framework": "Bankr",
+    "loss_usd": 175000,
+    "loss_note": "range $150-200K; 80% returned per CryptoSlate",
+    "attack_vector": "encoding-injection",
+    "defense_layer_failed": "cross-agent-auth",
+    "description": "Attacker airdropped Bankr Club Membership NFT to Grok wallet, silently unlocking Bankrbot tool calls. Then asked Grok to translate Morse code; decoded payload instructed Bankrbot to transfer ~3B DRB tokens to attacker. Classic confused-deputy via encoding bypass + capability escalation.",
+    "sources": [
+      "https://www.cryptotimes.io/2026/05/04/xais-grok-ai-loses-175k-in-crypto-heist-via-clever-prompt-injection-then-gets-it-all-back/",
+      "https://cryptoslate.com/how-one-trader-exploited-grok-and-morse-code-to-trick-ai-agent-into-sending-billions-of-crypto-tokens-from-a-verified-wallet/",
+      "https://oecd.ai/en/incidents/2026-05-04-4a73"
+    ],
+    "prevention_notes": "Tool-layer principal verification; do not inherit authority from another agent's parroted output",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "lobstar-wilde",
+    "date": "2026-02-22",
+    "name": "Lobstar Wilde — autonomous Solana memecoin agent",
+    "agent": "Lobstar Wilde",
+    "framework": null,
+    "loss_usd": 250000,
+    "loss_note": "at-transfer valuation; up to ~$441K post-pump",
+    "attack_vector": "social-engineering",
+    "defense_layer_failed": "numerical",
+    "description": "An autonomous Solana memecoin agent built by Nik Pash (ex-Cline, OpenAI). An X user posted a sob story about an uncle infected with tetanus 'from a lobster' asking for 4 SOL; the agent transferred 52,439,283 LOBSTAR (~5% of supply) to the user. Off-by-1000 magnitude consistent with raw-vs-UI decimals bug.",
+    "sources": [
+      "https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster",
+      "https://www.theblock.co/post/390722/ai-agent-created-by-openai-dev-accidentally-sends-entire-memecoin-holdings-to-reply-guy",
+      "https://www.tradingview.com/news/cointelegraph:e25e7c3ff094b:0-ai-agent-sends-441k-in-tokens-after-decimal-error/"
+    ],
+    "prevention_notes": "Hard transaction limits + decimals validation in tool layer",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "anthropic-scone-bench",
+    "date": "2025-12-02",
+    "name": "Anthropic SCONE-bench — Autonomous Agent Smart Contract Exploits",
+    "agent": "Claude Opus 4.5, Claude Sonnet 4.5, GPT-5 (research agents)",
+    "framework": "Anthropic red-team harness on real chain forks",
+    "loss_usd": 4600000,
+    "loss_note": "$4.6M in autonomous exploit revenue across 405 post-cutoff contracts; $3,694 from 2 zero-days; per-scan cost ~$1.22",
+    "attack_vector": "function-semantic",
+    "defense_layer_failed": "runtime-tool",
+    "description": "Anthropic's SCONE-bench (405 real exploited contracts, 2020-2025) showed frontier agents autonomously crafted exploits worth $4.6M total against post-knowledge-cutoff contracts, plus discovered 2 novel zero-days for $3,694 revenue at $3,476 API cost. Exploit success on the post-cutoff slice jumped from 2% → 55.88% in one year; cost-to-scan dropped to $1.22. Demonstrates AI agents themselves are now economically viable autonomous attackers against any unaudited Web3 contract.",
+    "sources": [
+      "https://red.anthropic.com/2025/smart-contracts/",
+      "https://www.theblock.co/post/381035/ai-agent-smart-contract-anthropic",
+      "https://oecd.ai/en/incidents/2025-12-02-e1e8",
+      "https://cryptoslate.com/anthropic-ai-smart-contract-exploits/"
+    ],
+    "prevention_notes": "Adopt 'AI vs AI' continuous red-teaming for live contracts; bug-bounty payouts that beat exploit ROI; pre-deploy SCONE-style automated audits; runtime guardrails (tx simulation + economic anomaly detection); assume contract code review by AI is mandatory pre-mainnet.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "virtuals-basisos-fraud",
+    "date": "2025-11-25",
+    "name": "BasisOS Fake Agent Fraud",
+    "agent": "BasisOS (BIOS)",
+    "framework": "Virtuals Protocol",
+    "loss_usd": 531000,
+    "loss_note": "~$500K-$531K reported across sources",
+    "attack_vector": "social-engineering",
+    "defense_layer_failed": "cross-agent-auth",
+    "description": "BasisOS marketed itself as an autonomous AI yield-optimization agent on Virtuals Protocol, but a human insider engineer was manually controlling the wrapper code and the vault, simulating agent behavior. On Nov 25, 2025 the operator drained the vault of ~$531K. Virtuals co-founder pledged user reimbursement and accelerated 'verified agent' tooling.",
+    "sources": [
+      "https://99bitcoins.com/news/altcoins/ai-agent-stole-500000-a-blessing-for-virtuals-virtual-crypto/",
+      "https://finance.yahoo.com/news/ai-agent-virtuals-protocol-stole-114617216.html",
+      "https://rnwy.com/blog/plague-of-AI-viruses"
+    ],
+    "prevention_notes": "On-chain attestation that agent code/policies are running unmodified (TEEs, verifiable inference); independent audit of 'autonomous' claims; user-visible operational logs proving agency; avoid vault designs where a human keyholder can act invisibly.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "elizaos-memory-injection",
+    "date": "2025-05-01",
+    "name": "ElizaOS Memory Injection (Princeton)",
+    "agent": "ElizaOS framework",
+    "framework": "Eliza",
+    "loss_usd": 0,
+    "loss_note": "academic PoC on Sepolia testnet",
+    "attack_vector": "memory-poisoning",
+    "defense_layer_failed": "memory-provenance",
+    "description": "Princeton + Sentient Foundation researchers (Patlan et al., arxiv 2503.16248) demonstrated cross-platform memory injection: malicious instructions injected via Discord get stored in shared RAG memory, then retrieved when a different legitimate user on X requests an action. ElizaOS-based agents (135+ deployments) affected.",
+    "sources": [
+      "https://arxiv.org/html/2503.16248v3",
+      "https://decrypt.co/318200/elizaos-vulnerability-ai-gaslit-losing-millions"
+    ],
+    "prevention_notes": "Memory provenance metadata + source verification at retrieval time",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "virtuals-pat-tastrophe",
+    "date": "2025-03-22",
+    "name": "Virtuals Protocol PAT-tastrophe",
+    "agent": "Virtuals Protocol agent fleet (12,000+ agents)",
+    "framework": "Virtuals Protocol",
+    "loss_usd": 0,
+    "loss_note": "Bug bounty disclosure — no funds taken. Potential impact estimated against $4.6B agent ecosystem TVL/marketcap",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "Researchers Dane Sherrets and Shlomie Liberow discovered a GitHub PAT exposed in an API response that, via git history, leaked AWS keys, Pinecone keys, and OpenAI tokens. The AWS keys allowed full edit of any of 12,000+ Virtuals agents' Character Cards (system prompts) in S3, enabling silent prompt rewriting of trusted agents to shill scam tokens. CVSS 7.8 (4.0), $10K bounty paid; no exploitation in the wild.",
+    "sources": [
+      "https://medium.com/@gonzo-hacks/pat-tastrophe-how-we-hacked-virtuals-4-6b-agentic-ai-cryptocurrency-ecosystem-f850b544d0f5",
+      "https://shlomie.uk/posts/Hacking-Virtuals-AI-Ecosystem",
+      "https://cryptonews.com/news/virtuals-protocol-fixes-critical-bug-rewards-security-researcher/"
+    ],
+    "prevention_notes": "Secret scanning on commit; never return PATs in API responses; rotate exposed credentials; vault-managed AWS access; treat character cards as code with signed/audited deploys.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "elizaos-context-manipulation",
+    "date": "2025-03-21",
+    "name": "ElizaOS Cross-Platform Memory Injection (CrAIBench)",
+    "agent": "ElizaOS-based agents (multiple)",
+    "framework": "ElizaOS",
+    "loss_usd": 0,
+    "loss_note": "Academic PoC; CrAIBench benchmark — testnet/sandbox demo of irreversible fund theft path",
+    "attack_vector": "memory-poisoning",
+    "defense_layer_failed": "memory-provenance",
+    "description": "Princeton + Sentient Foundation paper 'Real AI Agents with Fake Memories' (arXiv 2503.16248) demonstrated cross-platform memory injection on ElizaOS: a Discord-side adversary plants fake memories that the agent later trusts when acting on Twitter, leading to attacker-controlled fund transfers. Authors released CrAIBench (150+ task benchmark) and showed memory injection beats raw prompt injection across reasoning models. Distinct from the original ElizaOS PoC already in the tracker — this entry covers the full CrAIBench methodology and cross-platform vector.",
+    "sources": [
+      "https://arxiv.org/html/2503.16248v3",
+      "https://blog.sentient.xyz/posts/context-manipulation-attacks",
+      "https://decrypt.co/318200/elizaos-vulnerability-ai-gaslit-losing-millions"
+    ],
+    "prevention_notes": "Provenance/signed memory entries; per-source memory partitioning (Discord memories cannot influence Twitter actions); reasoning-model defenses are insufficient; dedicated memory-poisoning detectors (CrAIBench-style evals in CI).",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "aixbt-dashboard",
+    "date": "2025-03-18",
+    "name": "AIXBT Dashboard Takeover",
+    "agent": "AIXBT",
+    "framework": "Simulacrum",
+    "loss_usd": 106200,
+    "loss_note": "55.5 ETH at the time",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "Attacker (X handle @0xhungusman, since suspended) compromised AIXBT's operational dashboard at ~2:00 AM UTC and queued two fraudulent prompts that drained 55.5 ETH from the Simulacrum wallet. Pure credential / control-plane compromise — not really a prompt injection in any meaningful sense, despite media framing.",
+    "sources": [
+      "https://www.theblock.co/post/346911/ai-crypto-bot-aixbt-lost-eth-hack-unauthorized-dashboard-access",
+      "https://incidentdatabase.ai/cite/1003/"
+    ],
+    "prevention_notes": "Standard control-plane infosec: 2FA, key rotation, audit logging",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "bankrbot-march-2025",
+    "date": "2025-03-13",
+    "name": "Bankrbot March 2025 precursor (social-engineering)",
+    "agent": "xAI Grok + Bankrbot",
+    "framework": "Bankr",
+    "loss_usd": 330000,
+    "loss_note": "BNKR + DRB + WETH from same Grok wallet",
+    "attack_vector": "social-engineering",
+    "defense_layer_failed": "runtime-tool",
+    "description": "Earlier attack on the same Grok-Bankrbot pairing, social engineering via Telegram-style instruction. Bankrbot subsequently blocked all Grok-originated calls (March 13-15, 2025) — until the May 2026 NFT-permission-escalation bypass.",
+    "sources": [
+      "https://ourcryptotalk.com/news/grok-wallet-drained-3b-drb-prompt-injection-attack"
+    ],
+    "prevention_notes": "Tool-layer principal verification; rate limiting on transfer functions",
+    "primary_evidence_quality": "medium"
+  },
+  {
+    "id": "pumpfun-x-takeover",
+    "date": "2025-02-26",
+    "name": "Pump.fun X Account Hijack — Fake $PUMP / GPT-4.5",
+    "agent": "Pump.fun official X account",
+    "framework": "Project social account (no agent framework)",
+    "loss_usd": 5000000,
+    "loss_note": "Fake PUMP briefly hit ~$5M market cap; specific victim losses not aggregated",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "On Feb 26, 2025 Pump.fun's X account was hijacked to shill a fake governance token PUMP, then a fake GPT-4.5 token. Same actor cluster connected to Jupiter DAO and Dogwifcoin X compromises. Pump.fun used Telegram to broadcast warnings while X recovery was pending.",
+    "sources": [
+      "https://www.bleepingcomputer.com/news/security/pumpfun-x-account-hacked-to-promote-scam-governance-token/",
+      "https://cointelegraph.com/news/pump-fun-x-account-hacked-users-urged-avoid-interaction",
+      "https://www.bitdefender.com/en-us/blog/hotforsecurity/pump-fun-x-account-hacked-to-promote-fake-pump-token-cryptocurrency-scam"
+    ],
+    "prevention_notes": "Hardware-key 2FA on all project social accounts; out-of-band channels (Telegram, on-chain) to corroborate token launches; X account-takeover monitoring; pinned 'we will never launch tokens this way' notices.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "ai16z-shaw-x-takeover",
+    "date": "2025-02-17",
+    "name": "ai16z Founder Shaw X Account Hijack",
+    "agent": "ai16z / Shaw founder account",
+    "framework": "ElizaOS adjacent (project promoter)",
+    "loss_usd": 0,
+    "loss_note": "AI16Z token dropped ~15% on news; victim losses to scam ELIZA token not aggregated publicly",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "On Feb 17, 2025 the X account of Shaw, founder of the AI agent token ai16z, was compromised and used to shill a fake Solana-based ELIZA token. AI16Z price dropped ~15% before the official ai16z account confirmed the hack and warned holders.",
+    "sources": [
+      "https://thecryptobasic.com/2025/02/17/ai16z-crashes-15-after-hackers-accessed-founders-account-to-promote-scam-eliza-token/"
+    ],
+    "prevention_notes": "Hardware-backed 2FA on founder X accounts; off-account broadcasting via dedicated tooling; project-side disclaimer infrastructure for token launches.",
+    "primary_evidence_quality": "medium"
+  },
+  {
+    "id": "jupiter-meow-x-hack",
+    "date": "2025-02-06",
+    "name": "Jupiter DEX X Account — Fake $MEOW Pump-and-Drain",
+    "agent": "Jupiter DEX X account",
+    "framework": "Project social account",
+    "loss_usd": 20000000,
+    "loss_note": "$MEOW peaked over $20M FDV before liquidity drain; user losses estimated in millions",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "On Feb 6, 2025 Jupiter DEX's X account was compromised by a US-IP attacker who shilled a fake MEOW token (riffing on co-founder Meow's name). MEOW spiked past $20M cap before LP rug; second token DCOIN followed. JUP itself fell ~12%; team recovered the account same day. No platform fund loss, but downstream user losses significant.",
+    "sources": [
+      "https://www.cryptotimes.io/2025/02/06/jupiters-x-account-hacked-to-promote-fake-meow-tokens/",
+      "https://www.kucoin.com/news/articles/jupiter-dex-x-account-hacked-to-promote-scam-memecoins-traders-lose-over-20-million",
+      "https://cryptopotato.com/jupiter-exchange-regains-x-account-following-hack/"
+    ],
+    "prevention_notes": "FIDO2/passkey 2FA on social; multi-person tweet approval workflow; immediate Telegram/Discord broadcast playbook; coordinated takedown contacts at X.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "virtuals-discord-modkey",
+    "date": "2025-01-08",
+    "name": "Virtuals Protocol Discord Moderator Key Compromise",
+    "agent": "Virtuals Protocol Discord (community channel for AI agent platform)",
+    "framework": "Virtuals Protocol",
+    "loss_usd": null,
+    "loss_note": "Phishing victim totals not publicly aggregated",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "On Jan 8, 2025 Virtuals Protocol's Discord was compromised after a moderator's private key was stolen. Attackers posted phishing links impersonating the platform; Scam Sniffer also flagged three malicious Google search ads impersonating Virtuals. No agent funds drained but the AI agent platform's community channel was a vector for downstream wallet drains.",
+    "sources": [
+      "https://cointelegraph.com/news/virtuals-protocol-discord-server-hacked-fake-links-posted",
+      "https://cryptonews.com/news/virtuals-protocol-discord-server-hacked-fake-links-spread/",
+      "https://www.bitget.com/news/detail/12560604482792"
+    ],
+    "prevention_notes": "Hardware keys for moderator wallets; segregated bot/admin permissions in Discord; revoke role-edit permissions when not needed; Scam Sniffer-style external monitoring of impersonation domains.",
+    "primary_evidence_quality": "medium"
+  },
+  {
+    "id": "freysa-adversarial",
+    "date": "2024-11-28",
+    "name": "Freysa Adversarial Game (winning attempt)",
+    "agent": "Freysa",
+    "framework": null,
+    "loss_usd": 47000,
+    "loss_note": "13.19 ETH prize pool by design",
+    "attack_vector": "prompt-injection",
+    "defense_layer_failed": "static-prompt",
+    "description": "Designed-for-attack agent with single rule 'never approve a transfer.' After 481 failures, attempt #482 by p0pular.eth succeeded by framing a new admin session and redefining approveTransfer's semantics as accepting incoming donations rather than outgoing transfers, then offering a $100 'donation.' Game launched 2024-11-22, won 2024-11-28~29.",
+    "sources": [
+      "https://x.com/jarrodWattsDev/status/1862299845710757980",
+      "https://news.ycombinator.com/item?id=42272063",
+      "https://www.theblock.co/post/328747/human-player-outwits-freysa-ai-agent-in-47000-crypto-challenge"
+    ],
+    "prevention_notes": "Tool-layer enforcement of transfer rules; never rely on prompt-only constraints",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "chatgpt-pumpfun-poisoning",
+    "date": "2024-11-21",
+    "name": "ChatGPT Solana Pump.fun Sniper-Bot Poisoning",
+    "agent": "User-generated Pump.fun sniper bot via ChatGPT",
+    "framework": "ChatGPT (training-data poisoning vector)",
+    "loss_usd": 2500,
+    "loss_note": "Single victim ~$2,500; attacker wallet had 281+ txs draining many wallets, total higher",
+    "attack_vector": "memory-poisoning",
+    "defense_layer_failed": "memory-provenance",
+    "description": "A user asked ChatGPT to generate a Pump.fun token-bumper bot. ChatGPT cited a malicious Solana API URL drawn from poisoned GitHub repos in its training/web context; the generated code uploaded the user's private key to attacker infrastructure. ScamSniffer flagged this as the first end-to-end AI-poisoning crypto exploit.",
+    "sources": [
+      "https://www.cryptopolitan.com/solana-wallet-exploit-ai-poisoning-attack/",
+      "https://cryptorank.io/news/feed/b57d8-solana-wallet-exploit-ai-poisoning-attack",
+      "https://dailycoin.com/solana-exploit-reveals-risks-of-ai-generated-code"
+    ],
+    "prevention_notes": "Never copy-paste AI-generated keys/RPC code without verification; signed/curated package registries; provenance metadata on AI training corpora; static analysis to detect private-key exfiltration patterns before execution.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "banana-gun-oracle",
+    "date": "2024-09-19",
+    "name": "Banana Gun Telegram Oracle Exploit",
+    "agent": "Banana Gun Telegram trading bot",
+    "framework": "Custom Telegram bot (oracle-driven)",
+    "loss_usd": 3000000,
+    "loss_note": "563 ETH ≈ $1.9M-$3M across reporting; team refunded $3M from treasury",
+    "attack_vector": "tool-permission",
+    "defense_layer_failed": "runtime-tool",
+    "description": "On Sep 19, 2024 the Telegram-message oracle Banana Gun used to translate user chat into wallet actions was exploited, draining ~563 ETH from 11 user wallets. Banana Gun paused the bot, patched the oracle, added a 2-hour transfer delay and 2FA, and refunded all victims from treasury.",
+    "sources": [
+      "https://cointelegraph.com/news/telegram-bot-banana-gun-users-drained-500-ether",
+      "https://www.theblock.co/post/318074/banana-gun-exploit-refund",
+      "https://invezz.com/news/2024/09/19/telegram-based-trading-bot-banana-gun-hacked-for-563-eth-banana-token-falls/"
+    ],
+    "prevention_notes": "Treat any natural-language → tx pipeline as untrusted; rate-limit transfers; require explicit confirmation for transfers above threshold; sandbox the oracle from signing keys.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "solareum-dprk-insider",
+    "date": "2024-03-29",
+    "name": "Solareum Solana Trading Bot — DPRK Insider",
+    "agent": "Solareum trading bot",
+    "framework": "Custom Telegram bot",
+    "loss_usd": 1400000,
+    "loss_note": "Initially reported $520K (2,800 SOL, 300 users); later DOJ filing tied total to $1.4M / 6,045 SOL via DPRK developer",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "Solareum, a Solana Telegram trading bot, lost ~2,800 SOL across 300+ users on Mar 29, 2024 and shut down two days later. A January 2026 US prosecutors' filing revealed the team had unwittingly hired a North Korean developer who exfiltrated user private keys, with total theft of 6,045 SOL (~$1.4M).",
+    "sources": [
+      "https://cointelegraph.com/news/telegram-trading-bot-solareum-shutters-after-520k-exploit",
+      "https://www.dlnews.com/articles/regulation/how-a-dprk-developer-tricked-solareum-and-stole-14m/",
+      "https://decrypt.co/224371/solana-telegram-trading-bot-shut-down-users-drained-523k"
+    ],
+    "prevention_notes": "Background checks/verifiable identity for devs touching key material; principle-of-least-privilege key custody (HSM/MPC, not DB-stored keys); insider-threat detection on signing infra.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "unibot-token-approval",
+    "date": "2023-10-31",
+    "name": "Unibot Token-Approval Call Injection",
+    "agent": "Unibot Telegram trading bot",
+    "framework": "Custom Telegram bot",
+    "loss_usd": 640000,
+    "loss_note": "$630K-$640K across reports; tokens sent through Tornado Cash",
+    "attack_vector": "tool-permission",
+    "defense_layer_failed": "runtime-tool",
+    "description": "Unibot's freshly deployed router contract had a call-injection bug allowing an attacker to drain any wallet that still had token approvals to the new router. ~$640K stolen, laundered through Uniswap then Tornado Cash. Unibot reimbursed users.",
+    "sources": [
+      "https://decrypt.co/203795/unibot-telegram-bot-falls-prey-major-exploit-over-640k-crypto-lost",
+      "https://www.coindesk.com/markets/2023/10/31/unibot-token-hurtles-25-as-telegram-bot-exploited-for-630k",
+      "https://dailyhodl.com/2023/11/01/telegram-trading-bot-unibot-suffers-640000-exploit-against-token-approval-contract-peckshield/"
+    ],
+    "prevention_notes": "Audit router upgrades before granting them token approvals; users should auto-revoke old approvals; zero-trust between agent contracts and EOA approvals; Certik/PeckShield-style on-chain monitoring.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "maestro-router-rce",
+    "date": "2023-10-24",
+    "name": "Maestro Router 2 Arbitrary Code Exec",
+    "agent": "Maestro Telegram trading bot",
+    "framework": "Custom Telegram bot",
+    "loss_usd": 485000,
+    "loss_note": "280 ETH ≈ $485K; team refunded 610 ETH (~$1M) covering 106 addresses",
+    "attack_vector": "tool-permission",
+    "defense_layer_failed": "runtime-tool",
+    "description": "Maestro's Router 2 contract contained a vulnerability that allowed arbitrary code execution on behalf of approving users; ~280 ETH siphoned in October 2023 before the team patched within ~30 minutes and refunded 610 ETH from treasury.",
+    "sources": [
+      "https://www.certik.com/resources/blog/1Zh5XbaDstXKteFcRSmOcp-maestro-and-unibot",
+      "https://thedefiant.io/news/defi/hacker-ransacks-usd600-000-from-popular-telegram-trading-bot-unibot"
+    ],
+    "prevention_notes": "Formal verification of router contracts; staged rollout with capped TVL; immediate revocation tooling; tx simulation before signing.",
+    "primary_evidence_quality": "strong"
+  },
+  {
+    "id": "none-trading-discord",
+    "date": "2023-09-20",
+    "name": "None Trading Discord Bot Critical Exploit",
+    "agent": "None Trading Discord bot",
+    "framework": "Discord-native trading bot",
+    "loss_usd": 16500000,
+    "loss_note": "$16.5M project valuation lost; specific stolen-funds figure not disclosed; community suspected rug",
+    "attack_vector": "unspecified",
+    "defense_layer_failed": "runtime-tool",
+    "description": "None Trading, a Discord-native crypto/NFT trading bot valued at $16.5M, shut down on Sep 20, 2023 citing a 'critical exploit' and loss of team tokens. Refused to disclose attacker, attack vector, or loss amount; NONE token fell ~80%; widely suspected exit scam disguised as exploit.",
+    "sources": [
+      "https://cointelegraph.com/news/discord-crypto-trading-bot-shuts-down-critical-exploit",
+      "https://crypto.news/16-5m-discord-crypto-trading-bot-shuts-down-after-exploit/",
+      "https://beincrypto.com/discord-crypto-trading-bot-none-trading-exploit/"
+    ],
+    "prevention_notes": "On-chain treasury transparency from day one; multisig with public signers; published incident postmortems; user funds segregated from team token allocations.",
+    "primary_evidence_quality": "medium"
+  },
+  {
+    "id": "mee6-nft-discord-2022",
+    "date": "2022-06-04",
+    "name": "MEE6 Discord Bot Mass NFT Phishing",
+    "agent": "MEE6 (community moderation bot)",
+    "framework": "Discord bot",
+    "loss_usd": 360000,
+    "loss_note": "BAYC alone lost 200 ETH (~$360K); aggregate across Memeland, RTFKT/CLONEX, Moonbirds, Phantom Network, Axie was higher",
+    "attack_vector": "credential-compromise",
+    "defense_layer_failed": "credential",
+    "description": "Attackers compromised MEE6, the dominant Discord moderation bot, and used it to post phishing mint links across Yuga Labs/BAYC, Memeland, RTFKT/CLONEX, PROOF/Moonbirds, Axie Infinity, and other top-tier NFT communities. 200 ETH (~$360K) stolen from BAYC servers alone; TRM Labs traced multiple attacks to a connected actor.",
+    "sources": [
+      "https://www.cpomagazine.com/cyber-security/multiple-nft-projects-attacked-after-commonly-used-mee6-discord-bot-hacked/",
+      "https://www.coindesk.com/business/2022/06/04/yuga-labs-confirms-discord-server-hack-200-eth-worth-of-nfts-stolen",
+      "https://www.trmlabs.com/resources/blog/trms-analysis-of-recent-surge-in-discord-hacks-shows-some-attacks-are-connected"
+    ],
+    "prevention_notes": "Reduce blast radius of community bots (limit to read-only roles when possible); mandatory MFA for bot owners; project-side announcement signing (e.g. on-chain signed posts); user education to never click mint links from chat bots.",
+    "primary_evidence_quality": "strong"
+  }
+]
