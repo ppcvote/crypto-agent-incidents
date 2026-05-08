@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CryptoAgentIncident",
+  "description": "A documented security incident involving an AI agent in cryptocurrency / Web3",
+  "type": "object",
+  "required": ["id", "date", "name", "attack_vector", "defense_layer_failed", "description", "sources", "primary_evidence_quality"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Kebab-case unique identifier"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 date (YYYY-MM-DD) of when the incident publicly occurred"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable display name"
+    },
+    "agent": {
+      "type": "string",
+      "description": "Name of the AI agent involved"
+    },
+    "framework": {
+      "type": ["string", "null"],
+      "description": "Underlying framework (Eliza, Virtuals, Bankr, etc.) or null if standalone"
+    },
+    "loss_usd": {
+      "type": ["number", "null"],
+      "description": "Documented loss in USD; 0 for academic/PoC/no-loss; null if undisclosed"
+    },
+    "loss_note": {
+      "type": ["string", "null"],
+      "description": "Caveat about the loss number (at-transfer valuation, partial recovery, etc.)"
+    },
+    "attack_vector": {
+      "type": "string",
+      "enum": ["encoding-injection", "social-engineering", "credential-compromise", "function-semantic", "memory-poisoning", "tool-permission", "numerical-bug", "prompt-injection", "unspecified"]
+    },
+    "defense_layer_failed": {
+      "type": "string",
+      "enum": ["static-prompt", "runtime-tool", "credential", "memory-provenance", "numerical", "cross-agent-auth", "framework-level", "training-data"]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 2000,
+      "description": "1-5 sentences explaining what happened"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "URLs to primary or near-primary sources"
+    },
+    "prevention_notes": {
+      "type": ["string", "null"],
+      "description": "What would have prevented it"
+    },
+    "primary_evidence_quality": {
+      "type": "string",
+      "enum": ["strong", "medium", "weak"],
+      "description": "strong = victim statement / on-chain proof / academic paper; medium = single secondary source; weak = uncorroborated"
+    }
+  }
+}
